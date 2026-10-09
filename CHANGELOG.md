@@ -22,7 +22,7 @@ Releases are automated via CI. To create a new release:
 Stable versions (e.g. `v1.2.0`) publish to npm `@latest`. Pre-release versions
 (e.g. `v1.2.0-rc.1`) publish to npm `@next` and create a GitHub pre-release.
 
-## [v1.1.0]
+## [v1.1.0] - 2026-10-09
 
 ### Added
 
@@ -45,6 +45,7 @@ Stable versions (e.g. `v1.2.0`) publish to npm `@latest`. Pre-release versions
 
 ### Changed
 
+- Changed GitHub username
 - `add --database` reports a locked target as exit 4 rather than exit 2 (it
   shares the database-resolution helper with `get`).
 
