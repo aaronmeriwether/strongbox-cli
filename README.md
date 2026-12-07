@@ -76,6 +76,13 @@ Locked vaults can only be opened by Strongbox itself, which owns the master-pass
 
 By default `get` hides secret fields. `get <ref> --reveal` prints the full record (password, TOTP URI, notes, custom-field values); `get <ref> --field <name>` prints one value — `password`, `notes`, a custom-field key, or `totp` (live code), `totp-uri`, `totp-secret` (e.g. for `oathtool`). The entry icon (a multi-KB data URI) is omitted from record views unless you pass `--icon`. `--json` gives structured output. Editing and deleting entries are not supported — the protocol has no update or delete operation.
 
+`add <title>` sets the title, `--username`, `--url` and the password (`--password`, `--password-stdin` or `--generate`) — the only fields Strongbox accepts on create; notes, TOTP, tags and custom fields sent with it are silently dropped, so add those in Strongbox afterwards. `--password-stdin` drops one trailing newline; add `--raw` to store stdin exactly, which is how to keep a multi-line value such as a certificate or private key, and read it back exactly with `get <ref> --field password --raw` (no newline appended):
+
+```sh
+strongbox-cli add 'example.com TLS cert' --password-stdin --raw < cert.pem
+strongbox-cli get 'example.com TLS cert' --field password --raw > cert.pem
+```
+
 ## Contributing
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the clean-room rules, and [`docs/PROTOCOL.md`](docs/PROTOCOL.md) for the protocol.

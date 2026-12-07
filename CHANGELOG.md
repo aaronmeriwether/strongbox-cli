@@ -22,6 +22,22 @@ Releases are automated via CI. To create a new release:
 Stable versions (e.g. `v1.2.0`) publish to npm `@latest`. Pre-release versions
 (e.g. `v1.2.0-rc.1`) publish to npm `@next` and create a GitHub pre-release.
 
+## [v1.2.0]
+
+### Added
+
+- `add --password-stdin --raw` stores stdin exactly, trailing newline
+  included, so multi-line values (certificates, private keys) round-trip.
+  Without `--raw`, one trailing newline is still dropped.
+- `get --field <name> --raw` prints the value exactly, without appending a
+  newline.
+
+### Documentation
+
+- `CreateEntry` was probed with `notes`, `totp`, `tags`, `favourite` and
+  `customFields`: Strongbox accepts the request but silently drops them
+  (PROTOCOL.md §5.5, `docs/captures/2026-12-07-create-extra-fields/`).
+
 ## [v1.1.0] - 2026-10-09
 
 ### Added
