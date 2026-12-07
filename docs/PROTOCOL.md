@@ -521,7 +521,12 @@ Response: `{ "uuid": "…", "credential": <Credential> }` where
 
 **This is the only write op, and it only creates.** The request carries just
 those seven fields — no entry id (the server assigns a fresh UUID), and no
-`notes`/`totp`/`tags`/`customFields`, so those cannot be set at creation. `icon`
+`notes`/`totp`/`tags`/`customFields`, so those cannot be set at creation.
+Sending them anyway (in the `Credential` record's own shape, or as other
+plausible shapes) succeeds but they are **silently dropped** — confirmed
+2026-12-07 on Strongbox 1.65.2, see `docs/captures/2026-12-07-create-extra-fields/`.
+`password` is stored byte for byte, newlines included, so multi-line values
+(certificates, keys) round-trip through it. `icon`
 may be `""` (Strongbox stores no icon then). There is **no update or delete
 messageType** anywhere in the dispatch surface (mt=0–15), so entries can be
 created but not edited or removed over this protocol — those remain Strongbox-app

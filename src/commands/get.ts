@@ -19,6 +19,7 @@ interface GetOpts {
   icon?: boolean;
   database?: string;
   unlock?: boolean;
+  raw?: boolean;
 }
 
 /** Named built-in fields; anything else is looked up as a custom-field key. */
@@ -83,12 +84,16 @@ export function registerGetCommand(program: Command): void {
       'search only this database (nickname or UUID); fails if it is locked, rather than ' +
         'reporting no match',
     )
+    .option('--raw', 'with --field: print the value exactly, without adding a trailing newline')
     .option('--unlock', 'if --database is locked, raise Strongbox’s unlock prompt and wait for it')
     .action(async (ref: string, opts: GetOpts) => {
       const parent = program.opts<GlobalOpts>();
       applyGlobalOpts(parent);
       if (opts.unlock && opts.database === undefined) {
         throw new UserError('--unlock needs --database (there is no vault to unlock otherwise)');
+      }
+      if (opts.raw && (opts.field === undefined || parent.json)) {
+        throw new UserError('--raw needs --field and cannot be combined with --json');
       }
       const entry = await withSession(async (s) => {
         const db = await scopeDatabase(s, opts.database, opts.unlock);
@@ -97,6 +102,10 @@ export function registerGetCommand(program: Command): void {
 
       // A named field is a specific request — always the full value.
       if (opts.field) {
+        if (opts.raw) {
+          process.stdout.write(fieldValue(entry, opts.field));
+          return;
+        }
         emit(fieldValue(entry, opts.field), Boolean(parent.json));
         return;
       }
